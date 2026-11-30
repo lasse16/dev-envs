@@ -92,6 +92,12 @@
           k9s
         ];
       };
+      toml = pkgs.mkShell {
+        name = "Toml";
+        packages = with pkgs; [
+          taplo
+        ];
+      };
       default = nix;
     };
     templates = {
