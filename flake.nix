@@ -84,6 +84,14 @@
           basedpyright
         ];
       };
+      python314 = pkgs.mkShell {
+        name = "Python 3.14";
+        packages = with pkgs; [
+          python314Packages.debugpy
+          ruff
+          basedpyright
+        ];
+      };
       kubernetes = pkgs.mkShell {
         name = "Kubernetes";
         packages = with pkgs; [
