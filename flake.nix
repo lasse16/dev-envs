@@ -13,6 +13,15 @@
     pkgs = import nixpkgs {
       inherit system;
     };
+
+    # pylsp with the rope and ruff plugins; only the plugins listed here are active
+    pylspEnv = python:
+      python.withPackages (ps:
+        with ps; [
+          python-lsp-server
+          pylsp-rope
+          python-lsp-ruff
+        ]);
   in {
     devShells.${system} = rec {
       bash = pkgs.mkShell {
@@ -80,6 +89,7 @@
       python = pkgs.mkShell {
         name = "Python";
         packages = with pkgs; [
+          (pylspEnv pkgs.python3)
           ruff
           ty
         ];
@@ -87,6 +97,7 @@
       python314 = pkgs.mkShell {
         name = "Python 3.14";
         packages = with pkgs; [
+          (pylspEnv pkgs.python314)
           python314Packages.debugpy
           ruff
           ty
