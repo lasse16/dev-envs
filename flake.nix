@@ -81,7 +81,7 @@
         name = "Python";
         packages = with pkgs; [
           ruff
-          basedpyright
+          ty
         ];
       };
       python314 = pkgs.mkShell {
@@ -89,7 +89,7 @@
         packages = with pkgs; [
           python314Packages.debugpy
           ruff
-          basedpyright
+          ty
         ];
       };
       kubernetes = pkgs.mkShell {
